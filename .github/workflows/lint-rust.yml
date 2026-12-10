@@ -41,7 +41,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Rustfmt
+        working-directory: app/src-tauri
         run: cargo fmt --all -- --check
 
       - name: Clippy
+        working-directory: app/src-tauri
         run: cargo clippy --all-targets --all-features -- -D warnings

@@ -19,9 +19,10 @@
     },
     "app": {
       "name": "app",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "dependencies": {
         "@7n/tauri-components": "^0.11.1",
+        "@7n/tauri-updater": "npm:@7n/tauri-components@0.18.1",
         "@quasar/extras": "^2.0.2",
         "@tauri-apps/api": "^2.11.1",
         "@tauri-apps/plugin-deep-link": "^2.4.9",
@@ -50,7 +51,7 @@
     },
     "relay": {
       "name": "myshare-relay",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "dependencies": {
         "@nitra/check-env": "^4.2.1",
         "jose": "^5.9.6",
@@ -67,6 +68,9 @@
         "tinyglobby": "^0.2.16",
       },
     },
+  },
+  "patchedDependencies": {
+    "@7n/rules@1.30.0": "patches/@7n%2Frules@1.30.0.patch",
   },
   "packages": {
     "@7n/llm-lib": ["@7n/llm-lib@2.8.2", "", { "optionalDependencies": { "@7n/llm-lib-darwin-arm64": "2.8.2", "@7n/llm-lib-linux-x64": "2.8.2" }, "peerDependencies": { "@earendil-works/pi-ai": "~0.80.10", "@earendil-works/pi-coding-agent": "~0.80.10" }, "optionalPeers": ["@earendil-works/pi-ai", "@earendil-works/pi-coding-agent"], "bin": { "n-llm-chains-report": "bin/chains-report.mjs" } }, "sha512-+b23qrvagPNxa4gHjwMWkbsO+smI2puufk35fTpD8tXULnF7mAgiVkxgwXBX4Rh0a9He1SDbgnythO+h3cjm8A=="],
@@ -90,6 +94,8 @@
     "@7n/rules-lang-rust": ["@7n/rules-lang-rust@0.5.1", "", { "dependencies": { "smol-toml": "^1.7.0" }, "peerDependencies": { "@7n/rules": ">=1.15.0" } }, "sha512-7QMI/W3Kulm358RSe4WT7MVOjXpMLSbWxJzCXq4pkynX8IHTTZLSBGa+8P54+Bcir8Wg6wMyf409sE/7WCf9Yw=="],
 
     "@7n/tauri-components": ["@7n/tauri-components@0.11.1", "", { "dependencies": { "marked": "^18.0.5" }, "peerDependencies": { "@tauri-apps/api": "^2.0.0", "@tauri-apps/plugin-http": "^2.0.0", "@tauri-apps/plugin-process": "^2.0.0", "@tauri-apps/plugin-updater": "^2.0.0", "@vue/test-utils": "^2.0.0", "quasar": "^2.0.0", "vue": "^3.0.0" }, "optionalPeers": ["@tauri-apps/api", "@tauri-apps/plugin-http", "quasar"] }, "sha512-FrkCfP9haA0cXCKYxtsWupWzJa70uKWaG3qxXyweqdTs+ETq+Ek+KE7unijxEOb+58eOOVe9QtbqoBVbCoHRwg=="],
+
+    "@7n/tauri-updater": ["@7n/tauri-components@0.18.1", "", { "dependencies": { "marked": "^18.0.7" }, "peerDependencies": { "@tauri-apps/api": "^2.0.0", "@tauri-apps/plugin-http": "^2.0.0", "@tauri-apps/plugin-process": "^2.0.0", "@tauri-apps/plugin-updater": "^2.0.0", "@vue/test-utils": "^2.0.0", "quasar": "^2.0.0", "vue": "^3.0.0" }, "optionalPeers": ["@tauri-apps/api", "@tauri-apps/plugin-http", "quasar"], "bin": { "tauri-app-release": "bin/tauri-app-release.mjs" } }, "sha512-v2IXTdvasnlYwqsLMiNYtERIOxv9JS3LjWrkCrgRB8KgF4zNKG9j3SWTqoHmXKDtbyMZw5s3FoVUyYN6Vzybig=="],
 
     "@agentclientprotocol/claude-agent-acp": ["@agentclientprotocol/claude-agent-acp@0.59.0", "", { "dependencies": { "@agentclientprotocol/sdk": "1.2.1", "@anthropic-ai/claude-agent-sdk": "0.3.207", "zod": "^3.25.0 || ^4.0.0" }, "bin": { "claude-agent-acp": "dist/index.js" } }, "sha512-GejLH5qxsI5IoSDfhyOVDEsRNxqi6y0Rcj5FstVeOwMACSht/bUXII0HILbzOQNoA5qlyZle3FRvf+CAjD7Rpg=="],
 
@@ -2612,6 +2618,8 @@
     "zod-to-json-schema": ["zod-to-json-schema@3.25.2", "", { "peerDependencies": { "zod": "^3.25.28 || ^4" } }, "sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA=="],
 
     "zwitch": ["zwitch@2.0.4", "", {}, "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A=="],
+
+    "@7n/tauri-updater/marked": ["marked@18.4.1", "", { "bin": { "marked": "bin/marked.js" } }, "sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA=="],
 
     "@aws-sdk/credential-provider-http/@smithy/node-http-handler": ["@smithy/node-http-handler@4.9.5", "", { "dependencies": { "@smithy/core": "^3.29.3", "@smithy/types": "^4.16.1", "tslib": "^2.6.2" } }, "sha512-bNqdxTQTxmLbomSmlkZFz8L6B/feQ2HHzw4L2zY7Ecp2XffYAZq2uzdWDdxJHJFbEvqd+SRuluJso0P8+xPdbw=="],
 
