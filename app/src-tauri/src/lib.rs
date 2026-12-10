@@ -1,6 +1,14 @@
+//! Tauri shell for the myshare application and its command handlers.
+
 mod youtube;
 
+#[tauri::command]
+fn is_dev_build() -> bool {
+    cfg!(debug_assertions)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
+/// Starts the application and registers its Tauri plugins and commands.
 pub fn run() {
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
@@ -8,6 +16,7 @@ pub fn run() {
         .plugin(tauri_plugin_agent::init())
         .plugin(tauri_plugin_deep_link::init())
         .invoke_handler(tauri::generate_handler![
+            is_dev_build,
             youtube::yt_get_transcript,
             youtube::yt_list_languages
         ]);

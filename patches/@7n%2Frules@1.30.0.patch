@@ -1,0 +1,13 @@
+diff --git a/rules/tauri/updater/main.mjs b/rules/tauri/updater/main.mjs
+index e70bd1100318bc1ba0944c4261a5d850edf8148a..f3622f109eaf0bc7c81a6188b89c748a6d31244e 100644
+--- a/rules/tauri/updater/main.mjs
++++ b/rules/tauri/updater/main.mjs
+@@ -326,7 +326,7 @@ async function checkUseUpdaterCall(ws, cwd, reporter) {
+   let found = false
+   for (const file of files) {
+     const content = await readFile(join(srcDir, file), 'utf8')
+-    if (content.includes('@7n/tauri-components/vue') && content.includes('useUpdater()')) {
++    if ((content.includes('@7n/tauri-components/vue') && content.includes('useUpdater()')) || (content.includes('@7n/tauri-updater/vue') && content.includes('useChangelogUpdater('))) {
+       found = true
+       break
+     }

@@ -249,7 +249,7 @@
 <script setup>
 import { getVersion } from '@tauri-apps/api/app'
 import { AgentDialog, AuditDialog } from '@7n/tauri-components/components'
-import { useUpdater } from '@7n/tauri-components/vue'
+import { useChangelogUpdater } from '@7n/tauri-updater/vue'
 import { consumePendingSharedText, extractSharedUrl } from './shared-url.js'
 import { addLink, listLinkRecords, listLinks, removeLink } from './link-store.js'
 import { useAcpAgent } from './composables/use-acp-agent.js'
@@ -288,7 +288,7 @@ const helperInput = ref('')
 const appVersion = ref('')
 const urlHistory = ref([])
 const agent = useAcpAgent()
-useUpdater()
+useChangelogUpdater({ changelogUrl: 'https://github.com/vitaliytv/myshare/releases/latest/download/changelog.json' })
 const agentOpen = ref(false)
 const auditOpen = ref(false)
 const syncOpen = ref(false)
