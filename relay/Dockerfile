@@ -8,6 +8,7 @@ WORKDIR /app
 # Root manifests + every workspace's package.json, so `--filter relay` can
 # resolve/install only relay's dependency subtree from the shared lockfile.
 COPY package.json bun.lock bunfig.toml ./
+COPY patches ./patches
 COPY app/package.json ./app/package.json
 COPY scripts/package.json ./scripts/package.json
 COPY relay/package.json ./relay/package.json
