@@ -1,0 +1,38 @@
+name: Verify relay image
+
+on:
+  pull_request:
+    paths:
+      - 'relay/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'bunfig.toml'
+      - '.github/workflows/test-relay-image.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and verify the relay
+        run: |
+          set -euo pipefail
+          image=myshare-relay:pr
+          docker build --pull -f relay/Dockerfile -t "$image" .
+          container=$(docker run -d -p 127.0.0.1::8787 -e HYDRA_ISSUER=https://sample.invalid -e MYSHARE_CLIENT_ID=sample-client "$image")
+          trap 'docker logs "$container"; docker rm -f "$container" >/dev/null' EXIT
+          port=$(docker port "$container" 8787/tcp | awk -F: '{print $NF}')
+          for _ in {1..30}; do
+            if curl -fsS "http://127.0.0.1:$port/health" | grep -Fxq ok; then exit 0; fi
+            sleep 1
+          done
+          exit 1
