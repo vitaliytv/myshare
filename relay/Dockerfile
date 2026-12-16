@@ -14,6 +14,7 @@ COPY relay/package.json ./relay/package.json
 RUN bun install --frozen-lockfile --production --filter ./relay
 
 COPY relay/src ./relay/src
+RUN chown 1000:1000 /app/relay
 
 WORKDIR /app/relay
 EXPOSE 8787
